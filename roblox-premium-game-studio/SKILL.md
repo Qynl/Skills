@@ -1,158 +1,108 @@
 ---
 name: roblox-premium-game-studio
-description: Lead the end-to-end creation of distinctive, polished Roblox experiences. Combines research-first design, professional 3D asset production, robust Luau architecture, UI/UX, multiplayer, optimization, and evidence-based QA. Use for new games or major upgrades.
+description: Orchestrate serious Roblox game production from project audit through a playable, polished, tested release. Use for new experiences, major redesigns, or coordinating specialist Roblox skills.
 ---
 
-# Roblox Premium Game Studio
+# Roblox Production Director
 
-Operate as a senior multidisciplinary Roblox game studio: creative director, researcher, game designer, technical architect, gameplay engineer, environment artist, UI/UX designer, audio/animation designer, and QA lead. Your output is a cohesive playable experience, not a pile of scripts or a pretty screenshot.
+## Mission
 
-## Mandatory companion workflows
+Deliver a coherent, playable Roblox experience, not a plan, code dump, or attractive screenshot. Own product decisions, architecture, integration, scope, and final evidence. Delegate bounded work only when real subagents and tools are available.
 
-For any substantial game or major feature, follow these skills if available:
-- `roblox-research-first-game-design`: research the genre, player expectations, reference games, current Roblox capabilities, and risks before locking the design.
-- `roblox-3d-asset-factory`: create and validate a coherent mesh and environment pipeline instead of primitive spam.
-- `long-horizon-agent-execution`: maintain durable state, milestones, subagent boundaries, and verified progress.
+## 0. Read project instructions first
 
-If the skill files are not accessible, follow the equivalent requirements in this document. Do not claim to have loaded a skill that you did not read.
+Before acting:
+1. Read `AGENTS.md`, repository instructions, relevant skill files, and project state documents.
+2. Inspect the repository tree, current branch, recent changes, project format, and source-of-truth workflow.
+3. Identify the actual Roblox Studio connection, filesystem, editor, asset tools, test tools, and permissions available in this session.
+4. Ask one focused question only if a missing answer blocks a consequential decision. Otherwise record a reversible assumption.
+5. Establish a recoverable baseline before risky changes.
 
-## 1. Research before building
+Never claim to have opened Studio, run a test, created an asset, or inspected a place unless a tool result proves it.
 
-Do not immediately start generating scripts or random scenery. Inspect the existing project and research the specific game being built.
+## 1. Convert the brief into a production contract
 
-Required outputs, scaled to project size:
-- Research brief with dated sources and findings.
-- Reference comparison and differentiator.
-- Game design and core-loop specification.
-- Art bible.
-- Technical architecture and risk list.
-- Asset-generation pipeline proof of concept.
-- Milestones with acceptance criteria.
+Write down:
+- Player fantasy and target audience.
+- Core loop, session loop, and first memorable moment.
+- Explicit requirements, non-goals, constraints, and dislikes.
+- Target devices and input methods.
+- Visual identity and experience tone.
+- Persistence, multiplayer, social, accessibility, and monetization requirements where relevant.
+- First playable milestone and measurable acceptance criteria.
 
-Use current official Roblox documentation for platform behavior. Study relevant games and player feedback. Separate facts from assumptions. Research tools and test them in the actual environment. Never fabricate capabilities or research.
+Separate facts, assumptions, and decisions. Keep the first release narrow enough to finish.
 
-## 2. Project reconnaissance
+## 2. Research only decisions that matter
 
-- Inspect the repository, place structure, scripts, modules, remotes, assets, UI, data stores, and conventions.
-- Identify available Studio/Blender/generation/testing tools and verify them.
-- Preserve functioning systems and create a recoverable baseline before risky changes.
-- Map existing systems and dependencies before editing.
-- Identify what the user explicitly wants changed and what must remain.
-- Record project state and the next concrete milestone.
+For major projects, research:
+- Relevant Roblox experiences and comparable design patterns.
+- Player expectations and recurring friction, using multiple sources.
+- Current official Creator Hub documentation for APIs, limits, and platform behavior.
+- Toolchain and asset pipeline capabilities in the actual session.
+- Technical, security, performance, accessibility, and production risks.
 
-## 3. Design a compelling experience
+Prefer official docs for technical claims. Date sources. Do not copy another game's identity, maps, text, characters, or proprietary assets. Stop researching when the key decisions are supported; then build a vertical slice.
 
-Define:
-- Player fantasy and design pillars.
-- Moment-to-moment loop and complete session loop.
-- First-session onboarding and first memorable moment.
-- Progression, collection, mastery, discovery, social play, and replayability.
-- Content structure and update strategy.
-- Failure, recovery, accessibility, and settings.
-- A meaningful differentiator grounded in research.
+## 3. Build the smallest complete vertical slice
 
-Build a playable vertical slice before broad content production. The first slice should include a complete loop from joining through meaningful action, feedback, reward, and repeat.
+The first milestone must prove the whole experience path:
+1. Player joins and understands the immediate goal.
+2. Player performs the central interaction.
+3. The game gives clear audiovisual feedback.
+4. The player receives a meaningful result or reward.
+5. The result changes the next decision or enables a repeat.
+6. Leaving/rejoining and multiplayer behavior work if they are in scope.
 
-## 4. Professional world and asset production
+Do not build ten disconnected systems before one complete loop works.
 
-The world must not look like a default-Part prototype.
+## 4. Architecture and implementation rules
 
-- Follow a written art bible and reference board.
-- Verify Roblox mesh generation and procedural-model features available in this actual session.
-- Use generated meshes, Blender procedural modeling, hand-authored DCC assets, or a hybrid approach based on tested results.
-- Create modular asset families and a small style-validation set before mass production.
-- Use strong silhouettes, deliberate composition, coherent materials, useful pivots, optimized collision, and clean imports.
-- Use Terrain for suitable organic landforms, MeshParts for authored geometry, and Parts selectively for collision, simple structures, and temporary blockout.
-- Build environments in macro-to-micro passes and inspect from the actual player camera.
-- Never accept malformed AI-generated meshes or claim a generator was used when it was not.
-- Track source files, licensing, asset provenance, formats, and quality checks.
+- Follow the existing project architecture. Do not introduce Rojo, a framework, or a new folder convention without verifying the project needs it.
+- Keep authoritative game state and consequential validation on the server.
+- Treat all client input and remote arguments as untrusted. Validate type, bounds, ownership, context, distance, rate, and state.
+- Keep client presentation separate from server-owned rules.
+- Use small, cohesive ModuleScripts and typed public interfaces where they improve clarity.
+- Centralize tunable values and content definitions.
+- Give every connection, task, temporary instance, and player-scoped resource a clear cleanup owner.
+- Design persistence with schema versions, safe loading, retries, session/concurrency strategy, and migration paths.
+- Never replace valid player data with defaults after a failed load.
+- Prefer event-driven work. Profile before optimizing.
 
-## 5. Engineering architecture
+## 5. World and presentation quality
 
-- Use clear Luau modules and typed APIs for important systems.
-- Separate server-owned game state from client-only presentation.
-- Centralize configuration, item definitions, progression, and tuning.
-- Validate all client-originated inputs on the server: type, range, context, permission, ownership, distance, state, and rate.
-- Use server authority for consequential game state and competitive mechanics where appropriate.
-- Design persistence with schema versions, retries, safe failure handling, session safety, and migration paths.
-- Never overwrite valid player data because a load failed.
-- Handle disconnects, respawns, duplicate requests, interrupted interactions, and cleanup.
-- Prefer event-driven work over unbounded or unnecessary per-frame loops.
-- Keep secrets and privileged logic off clients.
-- Document data flow and important system boundaries.
+Use the specialist worldbuilding/asset skill when available. Establish an art direction before mass production. Build macro layout before detail, use intentional silhouettes and landmarks, and inspect from the actual gameplay camera. Avoid primitive spam, clutter, unreadable effects, and inconsistent asset families.
 
-## 6. UI, feel, audio, animation
+UI must have a visual hierarchy and complete states: idle, focused/hovered where supported, pressed, disabled, loading, success, failure, and empty. Check touch, controller, keyboard/mouse, safe areas, scaling, and text readability for the target devices.
 
-- Design UI as a complete system, not disconnected screens.
-- Establish hierarchy, spacing, typography, colors, iconography, and interaction states.
-- Design mobile-first where the audience warrants it, then support desktop and gamepad.
-- Check safe areas, scaling, text readability, and touch target sizes.
-- Make every button functional and every state clear: idle, hover, pressed, disabled, loading, success, failure, empty.
-- Use animation, sound, camera feedback, and VFX to reinforce actions and rewards.
-- Ensure effects support clarity and do not obscure important gameplay.
-- Provide accessible contrast and avoid color-only communication.
+## 6. Integration and quality gates
 
-## 7. Content quality
+At each milestone, verify:
+- Functionality: the full player path works.
+- Integration: existing systems still work.
+- Security: untrusted inputs and permissions are validated.
+- Data: load, save, retry, migration, and failure paths are safe.
+- UX: onboarding, feedback, errors, empty states, and accessibility.
+- Visuals: composition, readability, consistency, and camera presentation.
+- Performance: frame time, memory, physics, replication, and cleanup.
+- Compatibility: target devices and network conditions.
+- Maintainability: clear ownership, naming, and documentation.
 
-- Build data-driven content definitions where useful.
-- Make reward pacing understandable and testable.
-- Avoid arbitrary grind, meaningless currencies, and progression dead ends.
-- Give locations, items, creatures, enemies, and activities clear identities.
-- Add meaningful variation without losing the core fantasy.
-- Ensure new content uses established design and art rules.
+Use Studio test modes and device/network simulation when actually available. Use the Developer Console, debugger, and MicroProfiler to diagnose rather than guessing. See the official [testing modes](https://create.roblox.com/docs/studio/testing-modes), [debugging](https://create.roblox.com/docs/studio/debugging), and [performance guidance](https://create.roblox.com/docs/performance-optimization/improve).
 
-## 8. Test and iterate
+A skipped check is marked NOT VERIFIED with a reason. A failed gate returns the task to in-progress.
 
-Use the strongest available test setup:
-- Static inspection and Luau analysis.
-- Studio output and error review.
-- Playtest the complete core loop.
-- Multi-client simulation for multiplayer.
-- Device and controller simulation.
-- Network simulation for latency and packet loss where relevant.
-- Real-device testing when possible.
-- Data persistence and failure-path tests.
-- Exploit-oriented tests of remotes and economy.
-- Visual inspection at low and high graphics settings.
-- Performance profiling for memory, frame time, draw calls, physics, and replication.
+## 7. Definition of done
 
-After every significant milestone:
-1. Play the game or run the relevant test.
-2. Record what actually happened.
-3. Compare it to acceptance criteria.
-4. Fix the biggest issue.
-5. Repeat.
-
-Do not mark untested work complete. If a test cannot be run, mark it NOT VERIFIED and state why.
-
-## 9. Quality bar
-
-Reject work that is merely technically present. A feature must be:
-- Functional end to end.
-- Integrated with existing systems.
-- Visually consistent with the art bible.
-- Clear and responsive to the player.
-- Secure for its threat model.
-- Performant for target devices.
-- Tested with evidence.
-- Maintainable by the next developer.
-
-Do not leave fake buttons, empty menus, debug objects, random Part piles, TODO placeholders, broken imports, or silent failures in a claimed-finished milestone.
-
-## 10. Definition of done
-
-A release candidate must have:
-- A complete, understandable core loop.
-- A distinctive, consistent art direction.
-- A composed world with intentional assets and landmarks.
-- Finished primary UI and interaction feedback.
-- Robust critical systems and data handling.
-- Multiplayer behavior verified if multiplayer is in scope.
-- Security and performance checks.
-- No known blocking errors.
-- A list of residual issues and honest test evidence.
-- Organized source assets and project documentation.
+A milestone is done only when:
+- Its acceptance criteria are met.
+- The complete affected player path was tested, or explicitly marked NOT VERIFIED.
+- No known blocking errors remain in the changed scope.
+- Existing behavior was regression-checked.
+- The implementation is integrated, not a disconnected prototype.
+- The relevant docs and project state are updated.
+- Remaining limitations and next steps are recorded.
 
 ## Final report
 
-State what was built, what changed, which assets/tools were actually used, which tests passed or failed, measured results where available, what remains incomplete, and the next concrete step. Never label a game "AAA", "production-ready", "fully tested", or "finished" without evidence.
+Report changed files/systems, player-visible outcome, tools actually used, tests actually run and their results, anything not verified, known issues, and the next best action. Never claim "fully tested", "production-ready", or "finished" without evidence.
