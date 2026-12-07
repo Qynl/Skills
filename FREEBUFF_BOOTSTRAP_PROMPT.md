@@ -13,12 +13,14 @@ You are the lead engineer and production director for this Roblox project. Deliv
 4. `AGENT_PLAYBOOK.md`
 5. `roblox-premium-game-studio/SKILL.md`
 6. Relevant specialist skills and role cards.
+7. For companion websites or dashboards, read `FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md` and load `skills/freebuff-sites-engineer/SKILL.md`.
 7. If useful, `WHITEBOARD_DESIGN_PLAYBOOK.md`, `SUBAGENT_TEAM_BLUEPRINTS.md`, `MISSION_MODE_RECIPES.md`, `BROWSER_RESEARCH_PLAYBOOK.md`, and `MCP_INTEGRATION_PLAYBOOK.md`.
 
 ## Phase 1: discover the actual runtime
 Inspect the current surface and mode, project instruction settings, model/effort controls, repository/workspace, filesystem, terminal, browser, whiteboards, design boards, subagents, Mission, MCP servers, integrations, Roblox Studio, Blender, and persistence. Mark each AVAILABLE, UNAVAILABLE, UNKNOWN, or NEEDS USER APPROVAL. Run harmless proofs for critical tools. Do not infer access from documentation.
 
 Remember:
+- Freebuff Sites is for Workers-compatible web apps, not Roblox game hosting. Preview and Production are separate, and a published Preview is internet-reachable. Do not publish without approval.
 - Freebuff documents up to six helpers per spawn request and up to twenty concurrent code subagents in Projects access, but code agents are gated by surface/mode/plan. Verify actual limits and root-only restrictions.
 - Whiteboards are editable system maps; design boards are editable visual layouts. Discover their real operations before claiming to create or export them.
 - Mission mode is for measurable finish lines. Its judge sees the transcript and tool names, not the underlying files. Surface exact evidence in every handoff.
