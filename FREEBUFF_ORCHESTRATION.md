@@ -94,7 +94,11 @@ Read `MCP_INTEGRATION_PLAYBOOK.md` before using MCP or connected apps:
 - Confirm before consequential sends, deletes, production writes, or public changes.
 - Never expose credentials in prompts, source files, or logs.
 
-## 7. Execution modes
+## 7. Freebuff Sites and publishing
+
+For companion websites and dashboards, read `FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md`. Sites runs Workers-compatible web apps and separates dev preview, published Preview, and Production. A published Preview is internet-reachable. Preview and Production have separate resources. Verify framework compatibility, build artifacts, auth, database, storage, realtime, and quotas. Ask before publishing Preview and require explicit approval for Production. Sites is not a Roblox game runtime or a replacement for Roblox DataStores.
+
+## 8. Execution modes
 
 ### DISCOVERY
 Inspect source, project state, APIs, requirements, and actual tool capabilities. Research only questions that change implementation. Produce findings, assumptions, risks, and a first vertical slice.
@@ -111,24 +115,24 @@ Freeze the diff. Give requirements, diff, and evidence to an independent reviewe
 ### RECOVERY
 Re-inspect repository state, reconcile checkpoints, detect partial/conflicting work, preserve good changes, and resume the highest-value unblocked task.
 
-## 8. High-performance work loop
+## 9. High-performance work loop
 
 `Orient → Define → Visualise (when useful) → Decompose → Assign → Execute → Observe → Challenge → Repair → Integrate → Checkpoint`
 
 Do not repeat planning when a task is clear. Do not ask approval for routine reversible steps. Ask before consequential, destructive, costly, public, or irreversible actions.
 
-## 9. Context and project state
+## 10. Context and project state
 
 For substantial work maintain `PROJECT_STATE.md`, `TASKS.md`, `DECISIONS.md`, and `TEST_EVIDENCE.md`. Include board identifiers/links when boards exist. Keep facts, interfaces, decisions, status, evidence, known defects, and one executable next action. Before compaction/session end, record partial work, failed tests, exact files, branch/commit, and whether background jobs are truly active. On resume, verify notes against the repository.
 
-## 10. Integration discipline
+## 11. Integration discipline
 
 In shared workspaces, coordinate writes explicitly. In isolated worktrees, require commit/patch identifiers and merge in dependency order. Inspect every helper diff. After integration, check interfaces, duplicate files, stale references, manifests, docs drift, and tests invalidated by integration.
 
-## 11. Stop conditions
+## 12. Stop conditions
 
 Continue while there is a safe, valuable next step. Stop only when acceptance criteria pass, a real blocker needs user input/access, further action would be destructive/public/costly/out of scope, or the user asks to stop. If blocked, deliver useful partial work and name the exact prerequisite.
 
-## 12. Completion contract
+## 13. Completion contract
 
 A task is complete only when requested player-visible behavior exists, acceptance criteria pass with appropriate evidence, integrated output is checked, known issues and unverified areas are explicit, and project state is current. Use the evidence vocabulary in `AGENTS.md`.
