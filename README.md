@@ -23,8 +23,13 @@ A production-oriented Roblox development system for turning ideas into complete,
 | Long-running measurable work | [Mission Recipes](MISSION_MODE_RECIPES.md) · [Mission Operator](skills/freebuff-mission-operator/SKILL.md) | Judge-driven continuation with explicit done criteria |
 | Browser research and QA | [Browser Playbook](BROWSER_RESEARCH_PLAYBOOK.md) · [Browser Researcher](skills/freebuff-browser-researcher/SKILL.md) | Official docs, DOM, screenshots, console/network evidence |
 | External tools and accounts | [MCP/Integration Playbook](MCP_INTEGRATION_PLAYBOOK.md) · [MCP Toolsmith](skills/freebuff-mcp-toolsmith/SKILL.md) | Blender/Studio bridges where installed, connected apps, least privilege |
+| Companion websites and dashboards | [Sites Deployment Playbook](FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md) · [Sites Engineer](skills/freebuff-sites-engineer/SKILL.md) | Workers-compatible apps, preview/production, D1, object storage, auth and realtime |
 
 These workflows use documented Freebuff capabilities but do not grant access by themselves. Tools, plans, surfaces, permissions, and limits must be checked in the active session.
+
+## Freebuff Sites
+
+[Freebuff Sites Deployment Playbook](FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md) covers companion websites, dashboards, preview/production separation, Workers compatibility, D1, object storage, authentication, realtime, quotas, and portability. [Sites Engineer](skills/freebuff-sites-engineer/SKILL.md) applies it. Sites is for compatible web apps, not Roblox game hosting or a replacement for Roblox DataStores.
 
 ## Agent role cards
 
@@ -92,6 +97,7 @@ Long-Horizon Execution + Freebuff Orchestration + small complementary subagent t
 - [Decision record](templates/DECISION_RECORD.md)
 - [Whiteboard brief](templates/WHITEBOARD_BRIEF.md)
 - [Design board brief](templates/DESIGN_BOARD_BRIEF.md)
+- [Sites deployment playbook](FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md)
 
 Use templates proportionately. Do not create paperwork for a tiny change.
 
