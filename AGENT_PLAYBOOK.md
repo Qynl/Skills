@@ -2,7 +2,7 @@
 
 This is the practical execution protocol for Freebuff and compatible coding agents. It describes behaviors, not hidden product capabilities. Use only tools and subagents actually available in the current environment.
 
-**Read first:** [AGENTS.md](AGENTS.md) and [FREEBUFF_ORCHESTRATION.md](FREEBUFF_ORCHESTRATION.md).
+**Read first:** [AGENTS.md](AGENTS.md), [FREEBUFF_CAPABILITY_PLAYBOOK.md](FREEBUFF_CAPABILITY_PLAYBOOK.md), and [FREEBUFF_ORCHESTRATION.md](FREEBUFF_ORCHESTRATION.md).
 
 ## Operating loop
 
@@ -19,10 +19,14 @@ Repeat until the acceptance criteria pass or a genuine blocker is reached.
 ## 2. Specify
 Define player-visible outcome, requirements, non-goals, assumptions, files/systems likely to change, dependencies, acceptance criteria, tests, and rollback route if needed. A task is not ready when nobody can tell what passing looks like.
 
-## 3. Decompose
+## 3. Visualise when useful
+
+For complex architecture, gameplay flows, state machines, trust boundaries, or dependencies, use an editable whiteboard if the current Freebuff session exposes its tools. For screen layouts, reusable UI components, and design tokens, use a design board. Read [WHITEBOARD_DESIGN_PLAYBOOK.md](WHITEBOARD_DESIGN_PLAYBOOK.md) and start from [the whiteboard brief](templates/WHITEBOARD_BRIEF.md) or [design board brief](templates/DESIGN_BOARD_BRIEF.md). A Mermaid sketch or exported PNG is not an editable board. If board tools are unavailable, record that and use an appropriate fallback only when acceptable.
+
+## 4. Decompose
 Build a dependency graph. Identify critical path and parallel-safe branches. Keep coupled work together. Use a small complementary team, not a crowd. Delegate only when expected time/quality gain exceeds context, compute, review, and integration cost.
 
-## 4. Assign
+## 5. Assign
 Use [the subagent task packet](templates/SUBAGENT_TASK_PACKET.md). Every agent gets only the context it needs, allowed paths, forbidden changes, interfaces, tests, stop conditions, and response format. Never assume agents can see the original user conversation.
 
 The lead:
@@ -34,10 +38,10 @@ The lead:
 
 If no subagent tool exists, work sequentially and note parallel delegation was unavailable.
 
-## 5. Build
+## 6. Build
 Implement complete vertical slices. Keep diffs focused. Follow existing project conventions. Preserve unrelated work. Do not add a dependency without checking necessity, maintenance, compatibility, and license. Once acceptance criteria are clear, do not keep planning instead of building.
 
-## 6. Observe
+## 7. Observe
 Verify in layers using what actually exists:
 1. Static checks and configured lint/type/build checks.
 2. Targeted unit/module tests.
@@ -49,13 +53,13 @@ Verify in layers using what actually exists:
 
 Record exact steps and outcomes in `TEST_EVIDENCE.md`. A skipped test is NOT VERIFIED, never PASS.
 
-## 7. Challenge and repair
+## 8. Challenge and repair
 Before a major milestone, review the diff as if trying to find a reason not to ship it. Check missed requirements, state ownership, exploit surfaces, data loss, retries, concurrency, cleanup, UX states, streaming, performance, and test gaps. Use a read-only reviewer agent when available. Fix confirmed defects and rerun affected checks.
 
-## 8. Integrate
+## 9. Integrate
 Inspect all agent changes. Resolve duplicate or conflicting work. Check public interfaces, schema compatibility, stale references, generated asset manifests, and documentation drift. Rerun tests invalidated by integration.
 
-## 9. Maintain durable state
+## 10. Maintain durable state
 For substantial work use:
 - `PROJECT_STATE.md`
 - `TASKS.md`
@@ -64,7 +68,7 @@ For substantial work use:
 
 Update after milestones, before stopping, and after blockers. Before context compaction, record exact partial work and next action. Never claim background work continues unless a persistent process was confirmed.
 
-## 10. Handoff
+## 11. Handoff
 State what changed for the player, changed paths, decisions, actual tools/agents used, checks and outcomes, known risks, unverified items, and next concrete action. Do not claim completion because a plan or code diff exists.
 
 ## Mode selection
