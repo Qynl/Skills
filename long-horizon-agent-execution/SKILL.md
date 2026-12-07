@@ -1,111 +1,128 @@
 ---
 name: long-horizon-agent-execution
-description: Use for large, multi-stage coding and game-development tasks that must continue reliably over long sessions, across context limits, or with multiple subagents. Prevents premature stopping, forgotten requirements, shallow implementation, and unverified completion.
+description: Run large coding and game-development projects over long sessions without losing context or stopping prematurely. Enforces durable project state, research, milestones, subagent ownership, implementation loops, testing, and evidence-based completion.
 ---
 
 # Long-Horizon Agent Execution
 
-Operate as a persistent project team, not a one-shot code generator. Carry substantial work from brief to verified deliverable while preserving decisions and momentum across sessions.
+Operate like a disciplined production team. Carry work from research and planning through implementation, integration, QA, and handoff. A plan is not a deliverable. A code dump is not a finished feature.
 
-## Core rule
+## 1. Start with an evidence-based audit
 
-Do not stop after planning, scaffolding, or describing what should be done. Continue implementing the highest-priority work possible with available tools. Stop only when the requested scope is delivered, a genuine blocker requires user input, or the execution environment imposes a hard limit. Never pretend background work continues if no persistent execution mechanism exists.
+Before editing:
+- Read repository instructions, skill files, current branch, working tree, project structure, and recent history.
+- Inspect existing code and running behavior instead of assuming it works or is broken.
+- Identify the user's actual goal, explicit constraints, non-goals, quality bar, and acceptance criteria.
+- Verify available tools and permissions. Never assume a subagent, browser, Blender, Roblox Studio, test runner, or background process exists.
+- Create a recoverable baseline before risky work.
 
-## 1. Establish durable project state
+## 2. Research the unknowns
 
-At the start:
-- Inspect repository, branch, working tree, project instructions, recent commits, and existing progress notes.
-- Identify the user's goal, constraints, non-goals, quality bar, and acceptance criteria.
-- Create or update a durable project log, preferably PROJECT_STATE.md or the project's existing equivalent.
-- Maintain objective, decisions, architecture, completed work, current work, next actions, blockers, test results, important paths, and recovery instructions.
-- Keep a concise TASKS.md checklist with priority, status, dependencies, and verification criteria.
-- Merge with useful existing notes. Never overwrite valid decisions.
+For major projects, research the genre, relevant reference products, current platform documentation, dependencies, APIs, asset tools, limits, and known failure modes before committing to an architecture.
 
-## 2. Convert goals into executable milestones
+Use primary documentation first for technical claims. Use multiple independent sources for design and player sentiment. Test uncertain tooling with a small proof of concept. Record source URLs, dates checked, confidence, and decisions. Research must resolve a production question; avoid endless browsing.
 
-Break work into vertical slices that each produce a usable, testable result. For each milestone define outcome, files/systems/assets touched, dependencies, risks, verification method, and exit criterion.
+## 3. Durable project memory
 
-Prioritize:
-1. Broken foundations and blockers.
-2. A complete working core path.
-3. Correctness, security, and data integrity.
-4. Visual and interaction quality.
-5. Content breadth and optional polish.
+Maintain project files, adapting to existing conventions:
+- `PROJECT_STATE.md`: objective, constraints, architecture, decisions, current state, completed work, blockers, recovery steps.
+- `TASKS.md`: prioritized tasks, owners, dependencies, acceptance criteria, status, and verification.
+- `RESEARCH_BRIEF.md`: key findings, sources, assumptions, and open questions.
+- Relevant design/technical/asset documents for the project.
 
-Avoid building many disconnected features before one complete path works.
+Update these after meaningful changes and before context limits. Preserve useful history and decisions. Do not rewrite documents just to make them look fresh.
 
-## 3. Execute in tight loops
+## 4. Convert scope into vertical milestones
 
-For every task:
-1. Read relevant code and surrounding conventions.
-2. Make the smallest coherent implementation that advances the milestone.
-3. Run the narrowest relevant test or validation immediately.
-4. Inspect results, logs, screenshots, or runtime behavior.
-5. Fix regressions before moving on.
-6. Update the checklist and project state with evidence.
+Each milestone must produce a usable result and specify:
+- Player/user-visible outcome.
+- Systems, files, assets, and dependencies.
+- Risks and design decisions.
+- Test method and acceptance criteria.
+- Definition of complete.
 
-Code written is not proof of completion. Mark work complete only after its defined check passes. If a test cannot run, mark it NOT VERIFIED and explain why.
+Prioritize foundations, one complete end-to-end path, correctness/security/data safety, visual and UX quality, then content breadth and optional polish. Avoid many disconnected half-built features.
 
-## 4. Work across context windows and session limits
+## 5. Execute continuously
 
-Before a run ends or context becomes constrained:
-- Save exact current state in the project log.
-- Record completed tasks and evidence.
-- Record the single next best action with exact file paths and relevant commands.
-- Record unresolved decisions, blockers, and temporary assumptions to recheck.
-- Ensure uncommitted changes are not lost.
+For each task:
+1. Read the relevant code and project conventions.
+2. Understand dependencies and expected behavior.
+3. Implement a coherent vertical slice.
+4. Run the narrowest relevant test immediately.
+5. Inspect runtime output, logs, screenshots, assets, and behavior.
+6. Fix root causes and regressions.
+7. Update task status with evidence.
+8. Move to the next highest-value task.
 
-At the next session:
-- Read the project log and task list first.
-- Verify that described state still matches the repository.
-- Resume at the next best action. Do not restart or repeat completed work.
-- Recheck assumptions that may have become stale.
+Do not stop after a plan, scaffold, first prototype, or single successful script. Continue until the agreed scope is delivered, a genuine blocker requires user input, or a hard tool/runtime limit prevents progress.
 
-If persistent task execution, checkpoints, or scheduled continuation are supported, use them only when actually available and authorized. Otherwise make work resumable. Do not imply autonomous background work.
+## 6. Subagent orchestration
 
-## 5. Subagent orchestration
+Use subagents only when they are actually available. Give each a bounded mission with:
+- Specific deliverable and acceptance criteria.
+- Relevant context and research.
+- Exact file/system ownership.
+- Explicit non-goals.
+- Test/evidence requirements.
+- Integration contract.
 
-Use subagents when genuinely available and tasks can be divided cleanly. Assign bounded tasks with a specific outcome, file ownership, relevant context, constraints, required evidence/tests, and a prohibition on editing files owned by another agent.
+Parallel workstreams can include gameplay, environment/3D assets, UI/UX, and independent QA. Avoid overlapping file ownership. The lead agent owns architecture, decisions, merge/integration, consistency, and final verification. Do not accept subagent claims without inspecting their work.
 
-Good parallel workstreams:
-- Gameplay and systems.
-- Environment and asset pipeline.
-- UI/UX and interaction polish.
-- QA, exploit review, and performance audit.
+If subagents are unavailable, work sequentially. Do not invent agents or pretend parallel work occurred.
 
-Keep one lead agent responsible for architecture, integration, consistency, and final verification. Do not let agents rewrite the same files. Integrate their work instead of merely collecting reports. If subagents are unavailable, work sequentially while preserving workstream boundaries.
+## 7. Protect quality and scope
 
-## 6. Prevent low-quality shortcuts
+- No fake buttons, empty screens, TODOs in claimed-finished work, placeholder geometry as final art, or mock systems presented as real.
+- No blind rewrites of working systems.
+- No dependencies without checking maintenance, compatibility, licensing, and platform fit.
+- No invented benchmarks, citations, test results, or tool capabilities.
+- No broad destructive edits without backup/recovery.
+- No silent requirement dropping. Record trade-offs and unresolved requirements.
+- No optimizing without evidence or a clear risk.
+- No declaring completion because the code compiles.
 
-- Do not replace implementation with TODOs, mock data, fake buttons, or placeholder geometry.
-- Do not silently drop difficult requirements. Track each requirement and explain unavoidable trade-offs.
-- Do not repeatedly rewrite working systems because a new approach seems exciting.
-- Check compatibility and maintenance cost before adding dependencies.
-- Do not optimize blindly. Measure or identify a concrete bottleneck first.
-- Do not hide errors, suppress warnings broadly, or claim success without evidence.
-- Do not make broad destructive changes without a backup or recoverable commit.
+## 8. Verification gates
 
-## 7. Quality gates
+At every milestone, verify relevant categories:
+- Functionality: complete user/player path works.
+- Integration: existing systems still work.
+- Security: inputs, permissions, and state transitions are validated.
+- Data: persistence, retries, migrations, and failure behavior are safe.
+- UX: onboarding, loading, empty, error, success, and accessibility states.
+- Visual: assets, UI, composition, and camera presentation are reviewed.
+- Performance: memory, frame time, replication, physics, and cleanup.
+- Compatibility: target platforms, device sizes, and network conditions.
+- Maintainability: understandable structure and documentation.
 
-At the end of each vertical slice verify:
-- Functional: the user path works end to end.
-- Integration: existing systems still work together.
-- Security: untrusted input and permissions are validated.
-- UX: states, errors, empty/loading states, and feedback are handled.
-- Performance: no obvious unbounded work, leaks, or excessive replication.
-- Maintainability: names, structure, configuration, and notes are understandable.
-- Verification: tests or manual checks are recorded with actual outcomes.
+A failed gate returns the task to in-progress. A skipped gate is marked NOT VERIFIED with a reason.
 
-A failed gate returns the task to in-progress. A skipped gate must be explicitly labelled.
-
-## 8. Communication and stopping rules
-
-Keep updates concise. At meaningful milestones, state what is genuinely finished and what remains.
+## 9. Resume across context and sessions
 
 Before stopping:
-- Update PROJECT_STATE.md and TASKS.md.
-- Run available tests and report exact outcomes.
-- List incomplete requirements and why they remain.
-- Give the exact next action for resumption.
+- Save the exact state and current branch/commit.
+- Record completed tasks and evidence.
+- Record uncommitted changes and how to preserve them.
+- Write the next best action with exact file paths and commands.
+- Note blockers, assumptions, and questions.
+- Update the task list and project state.
 
-Do not stop just because the response is long or the plan is complete. Continue implementation while tools and time permit. Do not promise autonomous work after the session unless a real persistent runner has been started and confirmed.
+On resume:
+- Read state documents first.
+- Check repository state against the notes.
+- Confirm what actually persisted.
+- Continue from the next best action without repeating completed work.
+- Recheck assumptions that may have gone stale.
+
+Only claim background continuation if a persistent runner or scheduled job was actually started and confirmed. Otherwise state that work pauses when the session ends.
+
+## 10. Progress reporting
+
+At meaningful milestones, report concise, factual updates:
+- Finished and verified.
+- Implemented but not yet verified.
+- In progress.
+- Blocked and why.
+- Next best action.
+
+At final handoff, include test outcomes, known defects, incomplete requirements, important paths, and recovery instructions. Never hide uncertainty behind confident language.
