@@ -84,7 +84,7 @@ Long-Horizon Execution + Freebuff Orchestration + small complementary subagent t
 
 ## Agent execution protocol
 
-[FREEBUFF_ORCHESTRATION.md](FREEBUFF_ORCHESTRATION.md) defines capability discovery, adaptive effort, delegation economics, visual planning, Mission, browser/MCP/integration use, execution modes, checkpoints, and completion rules. [SKILL_SYSTEM_EVALS.md](SKILL_SYSTEM_EVALS.md) provides behavioral scenarios; it is an evaluation suite, not a claim that Freebuff has passed them.
+[FREEBUFF_ORCHESTRATION.md](FREEBUFF_ORCHESTRATION.md) defines capability discovery, adaptive effort, delegation economics, visual planning, Mission, browser/MCP/integration use, execution modes, checkpoints, and completion rules. [SKILL_SYSTEM_EVALS.md](SKILL_SYSTEM_EVALS.md) provides eleven behavioral scenarios; it is an evaluation suite, not a claim that Freebuff has passed them.
 
 ## Templates
 
