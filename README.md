@@ -90,6 +90,8 @@ Long-Horizon Execution + Freebuff Orchestration + small complementary subagent t
 - [Feature specification](templates/FEATURE_SPEC.md)
 - [Test plan](templates/TEST_PLAN.md)
 - [Decision record](templates/DECISION_RECORD.md)
+- [Whiteboard brief](templates/WHITEBOARD_BRIEF.md)
+- [Design board brief](templates/DESIGN_BOARD_BRIEF.md)
 
 Use templates proportionately. Do not create paperwork for a tiny change.
 
