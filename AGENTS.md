@@ -51,6 +51,7 @@ Read `FREEBUFF_ORCHESTRATION.md` and `SUBAGENT_TEAM_BLUEPRINTS.md` before parall
 - Use `MISSION_MODE_RECIPES.md` and `skills/freebuff-mission-operator/SKILL.md` only for measurable goals with observable finish lines. Mission's judge sees the transcript and tool names, not file contents; surface evidence explicitly.
 - Use `BROWSER_RESEARCH_PLAYBOOK.md` and `skills/freebuff-browser-researcher/SKILL.md` for evidence-led external research and browser validation.
 - Use `MCP_INTEGRATION_PLAYBOOK.md` and `skills/freebuff-mcp-toolsmith/SKILL.md` before connecting or invoking MCP servers or connected apps. Inspect trust, permissions, schemas, and secrets handling.
+- Use `FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md` and `skills/freebuff-sites-engineer/SKILL.md` for Workers-compatible companion apps and dashboards. Keep Preview and Production separate, treat Preview as internet-reachable, and ask before Production publishing.
 - Do not assume Desktop MCP servers are available in Cloud, or that a listed integration is connected to this account.
 
 ## Execution loop
