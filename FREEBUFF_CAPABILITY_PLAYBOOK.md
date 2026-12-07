@@ -69,6 +69,10 @@ For each capability actually used, record:
 
 A diagram described in Markdown is not a created whiteboard. A screenshot is not an editable design board. A browser page load is not proof every interaction works. A connected MCP server is not proof the target application is running.
 
+## Freebuff Sites
+
+For companion websites or dashboards, read `FREEBUFF_SITES_DEPLOYMENT_PLAYBOOK.md` and load `skills/freebuff-sites-engineer/SKILL.md`. Sites is a Workers-compatible web hosting environment with separate Preview and Production environments, optional database/storage/auth/realtime resources, and platform quotas. Verify current compatibility and limits. A published Preview is internet-reachable; ask before publishing Preview or Production, and require explicit approval for Production. Sites does not host Roblox experiences or replace Roblox DataStores.
+
 ## Official documentation
 
 - [Working with the agent](https://docs.freebuff.page/working-with-the-agent/)
