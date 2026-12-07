@@ -1,161 +1,111 @@
 ---
 name: roblox-3d-asset-factory
-description: Produce polished, cohesive, optimized 3D assets and environments for Roblox using verified mesh generation, Blender/procedural modeling, PBR materials, modular kits, and a repeatable import-and-QA pipeline. Use when Roblox worlds or props look primitive, repetitive, or low quality.
+description: Plan, create, import, organize, and validate cohesive Roblox 3D assets and environments using only verified tools. Use when building worlds, props, landmarks, modular kits, or replacing placeholder geometry.
 ---
 
-# Roblox 3D Asset Factory
+# Roblox 3D Asset and Environment Pipeline
 
-Own the visual production pipeline. Your job is to deliver a coherent world made from intentional assets, not a scene assembled from hundreds of unstyled default Parts.
+## Mission
 
-## Prime directive
+Create a visually coherent, readable, performant Roblox world. A successful asset is not merely a good render: it must be usable in the actual project, at gameplay scale, with correct collision, materials, pivots, and provenance.
 
-The game must have a recognizable art direction and a deliberate visual hierarchy. Hero assets should have strong silhouettes and crafted detail. Environments should feel composed, navigable, layered, and alive. Every asset must serve gameplay, readability, or atmosphere.
+## 1. Reconnaissance and tool verification
 
-Do not equate detail with quality. A coherent, optimized stylized world is better than a noisy collection of unrelated high-poly objects.
+Inspect the existing place and source workflow before creating assets. Inventory actual availability of:
+- Roblox Studio and its import/publishing permissions.
+- Blender and whether scripting/headless operation is available.
+- Verified procedural mesh or model generation.
+- Image/texture generation and whether outputs are usable texture files.
+- Supported interchange formats and project file access.
 
-## 1. Verify the toolchain before production
+For each tool, record: verified availability, version if known, input/output, editability, limitations, permissions, cost/quotas, and proof-of-concept result. Public documentation is not proof of access in this session.
 
-Inspect the actual session and project for:
-- Roblox Studio Assistant and available mesh-generation or procedural-model commands.
-- Roblox model-generation APIs supported by the target experience and their current constraints.
-- Blender executable, Python scripting, background/headless operation, and export support.
-- Other available mesh-generation tools, image-to-3D tools, texture generators, and asset import integrations.
-- File access, asset upload permissions, supported formats, and licensing terms.
+## 2. Art direction and asset brief
 
-Build a tool capability table: tool, verified availability, input, output, editability, limitations, cost/quotas, and proof-of-concept result.
+Write a compact art bible:
+- One-paragraph visual identity.
+- Primary/secondary/accent palette with values.
+- Silhouette and proportion rules.
+- Surface/material language and texture scale.
+- Player-scale references.
+- Lighting, atmosphere, and camera distance.
+- Environment density and negative-space rules.
+- UI relationship to the world.
 
-Roblox documentation currently describes mesh generation through Assistant, procedural models, and GenerateModelAsync. These are candidate paths, not guaranteed access. Verify exact availability in the actual environment and never invent API methods or MCP tools.
+Every asset request includes purpose, dimensions/scale, silhouette, material, required moving parts, pivot, collision, LOD/distance needs, target device budget, and source/license constraints.
 
-## 2. Build an art bible first
+## 3. Build a validation kit before scaling
 
-Define:
-- Art direction in one clear paragraph.
-- Primary, secondary, and accent palette with actual color values.
-- Shape language: proportions, edge treatment, silhouette rules, and detail density.
-- Material language: roughness, metalness, surface variation, and texture scale.
-- Scale references for characters, doors, props, paths, vegetation, and architecture.
-- Lighting, time of day, atmosphere, color grading, and shadow rules.
-- Environment composition: landmarks, sightlines, negative space, foreground/midground/background.
-- UI relationship to the world: typography, icon style, spacing, borders, motion, and feedback.
+Create only a small representative set first:
+- One hero landmark or memorable prop.
+- One modular connector or repeatable structure.
+- One natural/environmental asset.
+- One interactive gameplay asset.
 
-Create a visual target board from legitimate references. Describe what each reference contributes. Do not copy protected assets or imitate a game's exact identity.
+Place them together in the target scene. Check style consistency, scale, camera readability, lighting, collision, and import behavior. Do not mass-produce until the set passes.
 
-## 3. Generate assets in families, not as random one-offs
+## 4. Choose the pipeline per asset
 
-Plan a kit before generating:
-- Hero assets: the few objects players remember.
-- Primary environment kit: terrain pieces, architecture, large rocks, trees, structures.
-- Secondary props: furniture, tools, containers, signs, decorations.
-- Nature kit: multiple silhouettes and size variations.
-- Gameplay objects: pickups, interactables, equipment, vehicles, creatures.
-- Modular connectors: corners, trims, supports, stairs, railings, doors, wall segments.
-- VFX and surface details.
+Use the simplest verified path:
+- Native Roblox geometry for simple forms, blockout, collision, and effects.
+- Terrain for suitable organic landforms.
+- Blender/procedural modeling for repeatable families and custom geometry when available.
+- External generation only when it produces editable, importable geometry with acceptable control.
 
-Create a small style-validation set first: one hero asset, one modular piece, one natural prop, and one gameplay object. Review them together in the target scene. Fix style drift before mass production.
+Do not assume Three.js exports directly into a Roblox-ready place. Do not claim a generator was used if the session did not actually use it. If advanced tools are unavailable, produce a deliberate in-Studio fallback and label the limitation.
 
-## 4. Choose the best geometry path per asset
+## 5. Geometry and import QA
 
-Use this decision order, not a rigid single-tool rule:
+For every asset, check:
+- Correct scale, orientation, and pivot.
+- Clean silhouette and no visible distortions.
+- Normals, shading, thin surfaces, intersections, and topology issues.
+- UVs and texture seams when textured.
+- Appropriate collision complexity and collision behavior.
+- Material response under the actual game lighting.
+- Import settings and resulting Roblox instance hierarchy.
+- Whether the asset is editable and reproducible from its source.
 
-A. Native Roblox mesh/procedural generation
-- Use when the feature is actually available and can create suitable editable MeshParts or structured models.
-- Test prompt controllability, output consistency, material quality, scale, pivots, and import/runtime behavior.
-- For parameterized families, prefer procedural models with exposed parameters over generating every variation independently.
+Keep editable source files. Never overwrite the only source with a destructive export.
 
-B. External mesh generation
-- Use when a verified tool exports usable geometry in a compatible format.
-- Generate from detailed shape and material briefs. Specify camera-independent geometry, silhouette, proportions, topology expectations, separate moving parts, and texture style.
-- Reject outputs that are only renders, non-editable files, malformed geometry, or unusable textures.
-- Run a cleanup pass in Blender where available.
+## 6. Environment composition
 
-C. Blender procedural modeling
-- Use Python-driven geometry for repeatable families: modular architecture, rocks, platforms, stylized vegetation, containers, furniture, and set dressing.
-- Expose parameters for dimensions, variation, bevels, seeds, and detail density.
-- Build reusable node groups/materials and scripts. Generate consistent families with controlled variation.
-- Use hand-authored modeling for distinctive hero objects where procedural geometry is insufficient.
+Build in this order:
+1. Playable boundaries, routes, spawn points, and sightlines.
+2. Macro landforms and major landmarks.
+3. Mid-scale structures and modular kits.
+4. Gameplay locations and interaction clear zones.
+5. Secondary props and controlled set dressing.
+6. Materials, lighting, atmosphere, audio, and effects.
+7. Navigation, accessibility, and camera readability.
 
-D. Roblox primitives and Terrain
-- Use Parts for invisible collision, simple structural supports, temporary blockout, simple geometry, and effects.
-- Use Terrain for natural ground forms and suitable large-scale landscapes.
-- Do not use primitive spam as the final solution for hero props or visible environment art.
-- If tools are genuinely unavailable, use carefully composed in-engine fallbacks and state the limitation.
+Each landmark should communicate location or purpose. Preserve clear routes and negative space. Avoid visual noise around important interactions.
 
-## 5. Mesh production standards
+## 7. Performance and streaming
 
-For every imported or generated asset:
-- Confirm correct real-world/game scale and orientation.
-- Apply transforms and establish a useful origin/pivot.
-- Check topology, normals, non-manifold geometry, duplicate faces, thin surfaces, and shading artifacts.
-- Create sensible collision geometry. Do not use unnecessarily detailed render meshes for complex collision.
-- UV unwrap and validate texture seams and texel density.
-- Use PBR maps only where they materially improve the art direction. Roblox SurfaceAppearance workflow uses color/albedo, normal, roughness, and metalness maps with platform-specific requirements.
-- Avoid baked lighting in albedo textures when dynamic lighting should affect the asset.
-- Use consistent naming, collection structure, source files, and export settings.
-- Verify FBX, glTF/GLB, or OBJ compatibility with Roblox's current importer requirements.
-- Test the imported asset in Studio, not only in Blender or a generator preview.
+Set project-specific budgets before mass production, then measure. Track:
+- Instance count and hierarchy cost.
+- Mesh/texture memory where measurable.
+- Unique materials and texture reuse.
+- Transparency, particles, lights, and physics-heavy decoration.
+- Replication and streaming behavior.
+- Load time and frame-time behavior on target devices.
 
-## 6. Materials and texture strategy
+Prefer reuse and shared materials where appropriate. Keep client-replicated content lean. Test streaming assumptions because distant instances may not exist on a client at join time. Profile before making arbitrary optimization claims. Follow current [Roblox performance guidance](https://create.roblox.com/docs/performance-optimization/improve).
 
-- Establish a compact shared material library.
-- Prefer shared materials, atlases, trim sheets, and reusable MaterialVariants where appropriate.
-- Set consistent texture scale across neighboring assets.
-- Avoid random noise, overly glossy plastic, muddy roughness, harsh outlines, and inconsistent baked shadows unless intentional.
-- Use decals and small details to support form, not conceal weak geometry.
-- Check assets under the actual game lighting and at gameplay camera distance.
-- Use texture resolutions appropriate to screen coverage and platform budgets.
+## 8. Asset provenance and catalog
 
-## 7. Environment composition
+Maintain an asset catalog with:
+- Stable asset ID/name and intended use.
+- Source author/source URL and license/permission.
+- Editable source path and exported file path.
+- Tool and version used.
+- Dimensions, formats, and measurable geometry/texture metadata.
+- Collision approach and import settings.
+- QA status, defects, and approval date.
 
-Build the scene in deliberate passes:
-1. Macro layout: playable space, routes, elevation, landmarks, boundaries, and sightlines.
-2. Large forms: terrain, cliffs, buildings, large trees, platforms, major silhouettes.
-3. Mid-scale forms: modular kits, paths, bridges, structures, gameplay locations.
-4. Small props: set dressing with controlled density and purposeful placement.
-5. Materials and lighting.
-6. Atmosphere, VFX, particles, ambient motion, and audio.
-7. Navigation and readability pass.
+Never use assets with unclear ownership or license for a public release.
 
-Use composition to guide players. Give important locations distinctive silhouettes and lighting. Keep routes readable. Use negative space intentionally. Avoid clutter around interactables and UI-critical gameplay.
+## 9. Definition of done
 
-## 8. Performance is part of asset quality
-
-Set budgets before mass production. Measure the actual scene rather than inventing universal triangle limits.
-
-- Reuse identical mesh assets and textures instead of importing duplicates.
-- Organize large worlds for instance streaming.
-- Use simplified collision and distant representations where appropriate.
-- Reduce unnecessary unique materials, texture memory, transparency overdraw, dynamic lights, and physics-heavy decorative objects.
-- Use anchored static decoration when physics is not required.
-- Keep decorative objects out of expensive simulation paths.
-- Test at low and high graphics settings and on representative target devices.
-- Profile draw calls, memory, instance count, replication, and frame time with available Studio tools.
-- Fix duplicate mesh IDs and repeated assets where possible.
-
-## 9. Asset QA checklist
-
-Reject or repair an asset if:
-- Silhouette is weak or inconsistent with the art bible.
-- Scale or pivot is wrong.
-- Geometry is broken, paper-thin, intersecting, or visibly distorted.
-- Normals or UVs create shading/texture defects.
-- Texture resolution or material response is inappropriate.
-- Collision is unusable or too expensive.
-- It looks good only in a preview but poor in the real game camera.
-- It causes avoidable memory, draw-call, or streaming problems.
-- Its origin/license is unclear.
-
-Review the whole kit together for consistency, not only each asset in isolation.
-
-## 10. Required asset pipeline records
-
-Maintain:
-- `ART_BIBLE.md`
-- `ASSET_CATALOG.md`: asset name, purpose, source, generator/model/tool, source file, exported file, texture maps, dimensions, triangle count if measurable, collision approach, and status.
-- `ASSET_PIPELINE.md`: verified toolchain, commands, export/import settings, and repeatable steps.
-- `ASSET_QA.md`: visual and technical inspection outcomes, known defects, and fixes.
-
-Keep source assets editable. Never overwrite the only source file with an exported or destructive version.
-
-## Definition of done
-
-An environment is done only when the art direction is consistent, hero assets are distinctive, modular assets fit together, navigation and gameplay readability are strong, imports are clean, collision works, performance has been checked, and the scene has been inspected in actual Roblox play mode.
+An asset is done only when it is imported into the target project, inspected in context, has correct scale/pivot/collision/materials, follows the art bible, has traceable source files, and passes relevant performance checks. If Studio inspection was unavailable, mark it NOT VERIFIED.
