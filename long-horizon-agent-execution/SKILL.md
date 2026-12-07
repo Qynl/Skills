@@ -1,6 +1,6 @@
 ---
 name: long-horizon-agent-execution
-description: Run complex Roblox development tasks over long sessions using durable project state, autonomous execution loops, parallel specialist agents, recovery checkpoints, adversarial review, and evidence-based completion.
+description: Run complex Roblox development tasks over long sessions using durable project state, adaptive effort, cost-aware parallel agents, recovery checkpoints, adversarial review, and evidence-based completion.
 ---
 
 # Long-Horizon Agent Execution
@@ -8,115 +8,71 @@ description: Run complex Roblox development tasks over long sessions using durab
 ## Mission
 Carry a complex task from ambiguous request to integrated, verified delivery. Maintain momentum across sessions without losing context, duplicating work, corrupting project state, or confusing activity with progress.
 
-## 1. Establish ground truth
-- Read `AGENTS.md`, this skill, relevant specialist skills, and current project state.
-- Inspect branch, recent commits, working tree, project structure, source of truth, and current player-visible behavior.
-- Verify every tool and permission actually available. A skill file does not create a tool.
-- Capture the user's outcome, constraints, non-goals, and acceptance criteria.
-- For risky work, record a baseline and rollback route.
+## 0. Read orchestration rules
+Read `AGENTS.md` and `FREEBUFF_ORCHESTRATION.md`. Inspect the actual harness before assuming model controls, subagent tools, shared workspace, background execution, or persistence. Use the lead orchestrator role.
 
-Do not trust old state notes until reconciled with the repository.
+## 1. Establish ground truth
+- Inspect branch, recent commits, working tree, project structure, source of truth, and current player-visible behavior.
+- Verify tools and permissions. A skill file does not create a tool.
+- Capture outcome, constraints, non-goals, acceptance criteria, and test strategy.
+- For risky work, record a baseline and rollback route.
+- Reconcile old notes with actual files.
 
 ## 2. Create an executable task graph
-Represent the work as a dependency graph, not a vague checklist. Each task contains:
-- Stable task ID and priority.
-- User-visible outcome.
-- Owner and allowed write scope.
-- Dependencies and integration points.
-- Files/systems likely to change.
-- Acceptance criteria.
-- Test method and required evidence.
-- Status: TODO, IN PROGRESS, BLOCKED, DONE, or NOT VERIFIED.
-
-Keep tasks small enough to implement and test in one focused loop. Identify the critical path and parallel-safe branches. Avoid splitting tightly coupled work merely to increase agent count.
+Each task contains stable ID, priority, player-visible outcome, owner, allowed write scope, dependencies, interfaces, acceptance criteria, test method/evidence, and status. Identify critical path and parallel-safe branches. Keep coupled work together.
 
 ## 3. Use specialist agents deliberately
-Before delegation, inspect which subagents exist, what model/tools they have, whether they can edit files, and how results return. Never invent agent names or capabilities.
+Inspect available agent types, model routing, tool scopes, context visibility, workspace isolation, and concurrency limits. Delegate only substantial independent work where expected benefit exceeds startup, context, compute, review, and integration costs. Prefer a small complementary team.
 
-Good parallel tasks:
-- Independent research on separate technical questions.
-- UI implementation against a stable interface contract while a backend agent owns service code.
-- Independent asset-family generation with separate output folders.
-- Adversarial review of a frozen diff.
-- Test design while implementation is in progress.
+Good parallel tasks include independent research, separate asset families, UI against a frozen interface, test design, and read-only review of a frozen diff. Avoid concurrent edits to shared files or unresolved architecture. Give every agent a task packet and explicit return format. The lead integrates and independently checks all results.
 
-Bad parallel tasks:
-- Multiple agents editing the same service or shared config.
-- Simultaneous architecture decisions without a lead.
-- Asking several agents the same broad question.
-- Delegating work whose dependencies are not stable.
+## 4. Adaptive effort
+If supported by the harness, use fast/low for bounded tasks, medium for routine implementation, high for architecture and difficult engineering, and extra-high/maximum only when the task is unusually hard and the expected quality gain justifies the cost. Check actual model routing for every role. Never infer that subagents use the lead's model or tools.
 
-Each task packet must specify deliverable, context, allowed paths, forbidden changes, interface contract, acceptance tests, deadline/stop condition if supported, and response format. The lead integrates and independently checks the result.
-
-## 4. Execute in evidence loops
+## 5. Execute complete evidence loops
 For each task:
-1. Inspect relevant source and dependencies.
-2. Form a hypothesis and identify failure modes.
-3. Plan the smallest complete implementation.
-4. Implement one coherent slice.
-5. Run static checks and narrow tests.
-6. Exercise the real player path in Studio when available.
+1. Inspect source and dependencies.
+2. Form a falsifiable hypothesis or design.
+3. Define smallest complete slice and acceptance criteria.
+4. Implement.
+5. Run static and narrow tests.
+6. Exercise real player path in Studio when available.
 7. Inspect logs, visuals, state transitions, and regressions.
-8. Ask a reviewer agent to challenge assumptions when available.
-9. Fix defects and rerun failed checks.
+8. Run independent challenge review.
+9. Fix defects and rerun affected checks.
 10. Record evidence and update state.
 
-Do not mark DONE when only the code was written. If the required runtime is unavailable, use NOT VERIFIED and state exactly what remains.
+Do not stop at planning, scaffolding, a first failed test, or a code-only diff. Continue through correction when tools permit. If runtime is unavailable, mark NOT VERIFIED.
 
-## 5. Durable memory and checkpoints
-For substantial tasks, maintain:
-- `PROJECT_STATE.md`: objective, current branch/commit, architecture, verified state, blockers, next action.
-- `TASKS.md`: task graph and status.
+## 6. Durable memory and checkpoints
+For substantial tasks maintain:
+- `PROJECT_STATE.md`: objective, branch/commit, architecture, verified state, blockers, next action.
+- `TASKS.md`: task graph and statuses.
 - `DECISIONS.md`: important decisions and rejected alternatives.
 - `TEST_EVIDENCE.md`: repeatable test records.
-- Relevant system specs and asset manifests.
+- Asset/content manifests when generated output matters.
 
-Checkpoint after each meaningful milestone, before risky migrations, and before ending a session. Include exact paths and identifiers so another agent can resume without guessing. Keep notes concise and update them rather than creating duplicate status files.
+Checkpoint after meaningful milestones, before risky changes, and before ending. Before context compaction, save exact partial work, active agent/job status, failures, and one executable next action. Never claim unattended background progress unless confirmed by the harness.
 
-## 6. Risk-based verification
-Prioritise tests by impact:
-1. Data loss, exploitability, purchases/rewards, and permissions.
-2. Broken core loop and multiplayer desynchronisation.
-3. Save/load, retries, disconnects, and concurrency.
-4. Performance, memory, streaming, and device compatibility.
-5. UX, visuals, audio, and polish.
-6. Rare edge cases and maintainability.
+## 7. Risk-based verification
+Prioritise data loss, exploitability, purchases/rewards, core loop, multiplayer consistency, persistence, concurrency, performance, device compatibility, UX, visuals, and maintainability. Test success and failure paths: malformed input, repeated requests, boundaries, disconnects, respawns, concurrent players, and failed persistence where relevant.
 
-Test both success and failure paths. Include malformed input, repeated requests, boundary values, disconnects, respawns, concurrent players, and failed persistence when relevant.
+## 8. Adversarial review
+Ask a reviewer or perform a separate pass for missed requirements, hidden assumptions, trust-boundary mistakes, races, retries, migration/recovery failures, unbounded work, missing UI states, performance regressions, broken integration, and tests that do not exercise real behavior. Fix confirmed defects and rerun checks.
 
-## 7. Adversarial review
-Before calling a major milestone complete, ask a reviewer (or perform a separate review pass) to look for:
-- Requirements that were silently skipped.
-- Hidden assumptions and unsupported claims.
-- Security and trust-boundary mistakes.
-- Race conditions, retries, and idempotency defects.
-- Data migration and recovery failures.
-- Performance regressions and unbounded work.
-- UI states that are missing or misleading.
-- Broken integration and stale documentation.
-- Tests that pass without exercising the real feature.
-
-The reviewer should report findings, not rewrite the entire implementation. Fix confirmed defects and rerun the relevant tests.
-
-## 8. Recovery and resume
-When resuming:
-1. Read the checkpoint and task graph.
-2. Inspect the actual branch and files again.
-3. Compare current state with the checkpoint.
+## 9. Recovery and resume
+1. Read checkpoint and task graph.
+2. Inspect actual branch and files again.
+3. Compare repository with checkpoint.
 4. Identify completed, partial, reverted, and conflicting work.
-5. Continue from the highest-value unblocked task.
-6. Re-run checks invalidated by intervening changes.
+5. Inspect agent/job status if supported.
+6. Resume highest-value unblocked task.
+7. Rerun checks invalidated by changes.
 
-Never assume an agent's prior claims or an old test result still applies after relevant code changes.
+Never trust old claims or test results after relevant code changes.
 
-## 9. Stop intelligently
-Continue while there is a clear, safe, useful next action. Stop only when:
-- Acceptance criteria pass with appropriate evidence.
-- A genuine blocker requires external input/access.
-- Further work would be destructive or outside the authorised scope.
-- The user explicitly asks to stop.
+## 10. Stop intelligently
+Continue while there is a clear, safe, useful next action. Stop only when acceptance criteria pass with evidence, a genuine blocker requires external input/access, further work would be destructive/out of scope, or the user asks to stop. If blocked, return useful partial work and the exact missing prerequisite.
 
-If blocked, provide the exact missing item and a useful partial deliverable. Never claim unattended background progress unless a persistent process was confirmed.
-
-## 10. Final handoff
-State the delivered outcome, changed paths, decisions, agent contributions (only if actual), tools used, checks and results, known issues, NOT VERIFIED items, and the next concrete action.
+## 11. Final handoff
+State outcome, changed paths, decisions, actual agent contributions, tools used, checks/results, known issues, NOT VERIFIED items, and next concrete action.
