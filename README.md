@@ -7,9 +7,10 @@ A production-oriented Roblox development system for turning ideas into complete,
 1. Read [AGENTS.md](AGENTS.md), the mandatory operating contract.
 2. Read [FREEBUFF_ORCHESTRATION.md](FREEBUFF_ORCHESTRATION.md), the adaptive model/agent routing and long-running execution protocol.
 3. Read [AGENT_PLAYBOOK.md](AGENT_PLAYBOOK.md), the practical execution sequence.
-4. Use [Roblox Production Director](roblox-premium-game-studio/SKILL.md) as lead for new games and major upgrades.
-5. Use [Long-Horizon Agent Execution](long-horizon-agent-execution/SKILL.md) for complex multi-session work.
-6. Select only the specialists needed for the task.
+4. For a fresh Freebuff session, start with [FREEBUFF_BOOTSTRAP_PROMPT.md](FREEBUFF_BOOTSTRAP_PROMPT.md).
+5. Use [Roblox Production Director](roblox-premium-game-studio/SKILL.md) as lead for new games and major upgrades.
+6. Use [Long-Horizon Agent Execution](long-horizon-agent-execution/SKILL.md) for complex multi-session work.
+7. Select only the specialists needed for the task.
 
 ## Agent role cards
 
@@ -21,6 +22,8 @@ Role cards define ownership, responsibilities, and output contracts. They are in
 - [Implementation Engineer](agents/IMPLEMENTER.md)
 - [World Art Director](agents/WORLD_ARTIST.md)
 - [Independent QA Reviewer](agents/QA_REVIEWER.md)
+
+Role cards are templates for real agents when the harness supports them. They do not spawn agents.
 
 ## Specialist skills
 
@@ -70,7 +73,7 @@ Long-Horizon Execution + Freebuff Orchestration + durable project state + bounde
 - Context compaction, durable checkpoints, and resumable handoffs.
 - Completion rules that prevent stopping at plans or untested scaffolding.
 
-[AGENT_PLAYBOOK.md](AGENT_PLAYBOOK.md) turns the protocol into a practical step-by-step workflow.
+[AGENT_PLAYBOOK.md](AGENT_PLAYBOOK.md) turns the protocol into a practical step-by-step workflow. [FREEBUFF_BOOTSTRAP_PROMPT.md](FREEBUFF_BOOTSTRAP_PROMPT.md) is the copy-ready entry point for a new Freebuff session. [SKILL_SYSTEM_EVALS.md](SKILL_SYSTEM_EVALS.md) provides eight behavioral scenarios to test whether the agent actually follows the system.
 
 ## Templates
 
