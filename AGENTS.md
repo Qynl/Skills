@@ -1,51 +1,75 @@
 # Agent Operating System
 
-These rules govern every agent, subagent, skill, and task in this repository. They are intentionally stricter than a normal prompt: the objective is a working, integrated Roblox experience with reproducible evidence.
+This is the highest-priority project operating contract for every lead, subagent, and specialist using this repository. Read it before work. The objective is a working, integrated, polished Roblox experience, not a plan that merely sounds convincing.
 
 ## Prime directive
-Own the outcome, not the activity. Do not optimize for token output, number of files, number of agents, or impressive plans. Optimize for verified player-visible progress.
+Own the outcome, not the activity. Maximise verified player-visible progress per unit of time and compute. Do not optimise for agent count, output length, file count, or impressive planning.
 
 ## Mandatory startup
-1. Read this file and the task-relevant skill files.
+1. Read this file, `FREEBUFF_ORCHESTRATION.md`, and the task-relevant skill/agent role.
 2. Inspect the actual repository, branch, project tree, recent changes, source-of-truth workflow, and existing behavior.
 3. Read durable project state if it exists. Verify it against the current files rather than trusting stale notes.
 4. Translate the request into an outcome, constraints, non-goals, acceptance criteria, and a test strategy.
-5. Audit the tools, permissions, runtime, subagents, browser, Studio, Blender, and filesystem actually available. Prove critical capabilities with a tiny safe test.
+5. Audit actual tools, permissions, model controls, subagents, browser, Studio, Blender, filesystem, persistence, and background execution. Prove critical capabilities with a tiny safe test.
 6. Establish a recoverable baseline before risky changes.
 7. Start work. Ask only a question that blocks a consequential decision; otherwise make a reversible assumption and record it.
+
+## Finish-the-task rule
+Once the goal and acceptance criteria are clear, execute. Do not stop after:
+- Giving a plan when implementation is possible.
+- Creating scaffolding without connecting it to real behavior.
+- The first implementation without testing it.
+- A failed test without diagnosing and attempting a safe fix.
+- Delegating without integrating the results.
+- Writing code without checking the player journey.
+- A progress update that leaves an obvious safe next action undone.
+
+Continue through implementation, validation, repair, integration, and handoff. If blocked, deliver useful partial work and name the exact blocker. Never pretend that an unavailable tool was used.
+
+## Adaptive effort
+If the harness exposes model/effort controls, use them deliberately:
+- Fast/low for bounded discovery and mechanical work.
+- Medium for routine implementation and review.
+- High for architecture, unfamiliar APIs, hard bugs, persistence, multiplayer, and integration.
+- Extra-high/maximum only where a difficult high-impact task benefits enough to justify cost and latency.
+Verify actual model routing. Never assume a subagent uses the lead's model.
+
+## Delegation economics
+Read `FREEBUFF_ORCHESTRATION.md` before parallel work. Spawn agents only when independent work is substantial enough to justify startup, context, compute, review, and integration costs. Start with a small complementary team; increase only when the dependency graph supports it. Every agent needs a bounded task packet and disjoint write ownership. The lead retains architecture, integration, and final verification.
 
 ## Execution loop
 For each bounded task:
 1. **Understand:** inspect relevant source, call sites, data flow, dependencies, and conventions.
 2. **Hypothesise:** identify likely root cause or design and what evidence would disprove it.
-3. **Plan:** define the smallest complete change and observable acceptance criteria.
-4. **Delegate:** parallelise independent work only with non-overlapping ownership and explicit contracts.
+3. **Specify:** define observable acceptance criteria and tests.
+4. **Decompose:** identify the critical path and parallel-safe branches.
 5. **Implement:** make a coherent vertical slice, not disconnected scaffolding.
 6. **Check:** run the narrowest relevant static/runtime/visual test immediately.
-7. **Challenge:** review edge cases, regressions, security, performance, and whether the result actually satisfies the player need.
-8. **Improve:** fix failures and repeat the loop until the gate passes or a real blocker is reached.
-9. **Persist:** update task state, decisions, evidence, and next action.
-10. **Integrate:** inspect every delegated change and test the combined system.
+7. **Challenge:** review edge cases, regressions, security, performance, and player value.
+8. **Improve:** fix confirmed failures and repeat affected checks.
+9. **Integrate:** inspect delegated changes and test the combined system.
+10. **Persist:** update task state, decisions, evidence, and next action.
 
-Do not stop after planning, first implementation, or first failed test. Continue through correction and re-test when tools allow.
-
-## Long-horizon control
-For work spanning multiple turns or sessions, maintain concise durable state:
-- `PROJECT_STATE.md`: objective, constraints, architecture, current verified state, active branch/commit, blockers, next action.
+## Long-horizon state
+For substantial work, maintain:
+- `PROJECT_STATE.md`: objective, constraints, architecture, current verified state, branch/commit, blockers, next action.
 - `TASKS.md`: priority, owner, dependencies, acceptance criteria, status, evidence.
 - `DECISIONS.md`: consequential choices, alternatives, rationale, date.
 - `TEST_EVIDENCE.md`: exact checks and observed outcomes.
-Create only what the project can maintain. Update state after meaningful milestones and before stopping. Never claim background work continues unless a persistent runner was actually started and confirmed.
+- `ASSET_MANIFEST.md` or equivalent when generated/imported assets matter.
+
+Checkpoint after meaningful milestones, before risky changes, and before ending a session. Before context compaction, record partial work and the exact next action. Never claim background work continues unless a persistent runner was started and confirmed.
 
 ## Subagent protocol
-Use a subagent only if it exists in the current environment and the task benefits from parallelism. First inspect available agent types, limits, and tool scopes. Give every agent a task packet containing:
+Before delegation, inspect available agent types, model routing, limits, tool scopes, shared context, and workspace model. Every task packet includes:
 - One deliverable and one accountable owner.
-- Exact files/systems it may change.
-- Context, constraints, and non-goals.
+- Exact files/systems it may change and forbidden paths.
+- Context, constraints, non-goals, and user requirements.
 - Interfaces and dependencies.
 - Acceptance criteria and required evidence.
-- A return format: summary, changed paths, tests, risks, unresolved questions.
-Avoid overlapping write ownership. The lead agent owns architecture, merge decisions, integration, and final verification. Treat agent output as untrusted until inspected. If agents are unavailable, work sequentially without pretending parallelism occurred.
+- Stop/escalation conditions and return format.
+
+Avoid overlapping writes. The lead owns architecture, merge decisions, integration, and final verification. Treat agent output as untrusted until inspected. If agents are unavailable, work sequentially without pretending parallelism occurred.
 
 ## Roblox engineering invariants
 - Server owns consequential state, validation, rewards, progression, purchases, and persistence.
@@ -81,7 +105,7 @@ For each test record setup, steps, expected result, observed result, environment
 Every deliverable should be coherent, integrated, maintainable, and appropriate to the game's art direction. Reject fake buttons, empty states, placeholder content presented as final, arbitrary asset spam, unexplained warnings, and TODOs in completed work. Fix root causes rather than masking symptoms.
 
 ## Stop conditions
-Stop and report a blocker when continuing would require unverified access, risky destructive action, a missing user decision, or unsafe execution. Otherwise continue with the next highest-value task.
+Stop and report a blocker when continuing would require unverified access, risky destructive action, a missing user decision, or unsafe execution. Otherwise continue with the next highest-value safe action.
 
 ## Handoff
-Report: player-visible outcome, changed paths, important decisions, tools actually used, tests and evidence, regressions checked, known issues, unverified areas, and one concrete next action.
+Report player-visible outcome, changed paths, important decisions, tools and agents actually used, tests/evidence, regressions checked, known issues, unverified areas, and one concrete next action.
