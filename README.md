@@ -13,10 +13,20 @@ A practical Roblox game-development skill library. Start with the repository rul
 | Skill | Use it when |
 |---|---|
 | [Research and Preproduction](roblox-research-first-game-design/SKILL.md) | The game concept, reference study, platform choice, or toolchain is still uncertain |
-| [Gameplay Systems](roblox-gameplay-systems/SKILL.md) | Implementing interactions, collection, progression, quests, inventory, shops, or rewards |
+| [Massive World Builder](roblox-massive-world-builder/SKILL.md) | Building huge open worlds with procedural terrain, generated meshes, modular asset kits, deterministic world dressing, and streaming-aware region production |
 | [World Design](roblox-world-design/SKILL.md) | Planning maps, hubs, routes, landmarks, and environment composition |
 | [3D Asset Factory](roblox-3d-asset-factory/SKILL.md) | Producing and validating meshes, props, modular kits, and environments |
-| [QA and Performance](roblox-qa-performance/SKILL.md) | Testing features, multiplayer, devices, persistence, regressions, and performance |
+| [Gameplay Systems](roblox-gameplay-systems/SKILL.md) | Implementing interactions, collection, progression, quests, inventory, shops, or rewards |
+| [QA and Performance](roblox-qa-performance/SKILL.md) | Testing features, devices, persistence, regressions, and performance |
+
+## Massive World Builder references
+
+The dedicated world-building skill includes:
+- [Terrain generation pipeline](roblox-massive-world-builder/references/terrain-generation.md)
+- [Mesh and procedural asset pipeline](roblox-massive-world-builder/references/mesh-pipeline.md)
+- [Visual quality bar](roblox-massive-world-builder/references/visual-quality-bar.md)
+
+It also references the map-production planning approach in [Qynl/AvenorPlanning](https://github.com/Qynl/AvenorPlanning), especially its region catalogue, POI planning, streaming-first map production, and performance gates. Those documents are planning specifications, not proof of a completed visual map.
 
 ## Upstream references
 
@@ -25,13 +35,13 @@ A practical Roblox game-development skill library. Start with the repository rul
 ## Recommended workflows
 
 ### New game
-Production Director → Research and Preproduction → World Design / 3D Asset Factory / Gameplay Systems → QA and Performance → Production Director release gate.
+Production Director → Research and Preproduction → Massive World Builder / Gameplay Systems → QA and Performance → Production Director release gate.
 
 ### New feature in an existing game
 Gameplay Systems → relevant upstream Luau/UI/DataStores reference → QA and Performance. Use Long-Horizon Agent Execution if the work spans sessions.
 
 ### World or art upgrade
-World Design → 3D Asset Factory → QA and Performance. Prove the blockout and one representative asset family before producing lots of content.
+Massive World Builder → 3D Asset Factory where needed → QA and Performance. Prove one representative terrain tile, district, and reusable asset family before scaling production.
 
 ### Bug or performance issue
 QA and Performance → inspect and reproduce → fix the root cause → regression test. Do not redesign unrelated systems.
